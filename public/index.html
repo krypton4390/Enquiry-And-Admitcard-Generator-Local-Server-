@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oxford Secondary School - Admission System</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="main-wrapper">
+        <!-- Admit Card & Admin Details Preview (Top) -->
+        <section id="previewSection" class="preview-layout" style="display: none;">
+            <div class="preview-container">
+
+                <!-- ADMINISTRATION DETAILS (Top Part of Document) -->
+                <div class="admin-details-card">
+                    <div class="admin-top-header">
+                        <img src="/logo.jpg" alt="OSS Logo" class="admin-logo">
+                        <div class="admin-school-info">
+                            <h1>OXFORD SECONDARY SCHOOL</h1>
+                            <p class="admin-motto">Education for Excellence</p>
+                            <p class="admin-sub">Butwal-08 Sukkhanagar Rupandehi | Ph: 071-531363</p>
+                            <p class="admin-sub">oxfordsecondaryschool@gmail.com</p>
+                        </div>
+                        <div class="office-label-container">
+                            <span class="office-use">OFFICE RECORD</span>
+                        </div>
+                    </div>
+                    
+                    <h2 class="section-title">ADMISSION APPLICATION SUMMARY</h2>
+
+                    <div class="admin-grid">
+                        <div class="admin-item"><span class="admin-label">Student Name:</span><span class="admin-value" id="adminName"></span></div>
+                        <div class="admin-item"><span class="admin-label">Class Applied:</span><span class="admin-value" id="adminClass"></span></div>
+                        <div class="admin-item"><span class="admin-label">Father's Name:</span><span class="admin-value" id="adminFather"></span></div>
+                        <div class="admin-item"><span class="admin-label">Mother's Name:</span><span class="admin-value" id="adminMother"></span></div>
+                        <div class="admin-item"><span class="admin-label">Contact:</span><span class="admin-value" id="adminContact"></span></div>
+                        <div class="admin-item"><span class="admin-label">CGPA/Percentage:</span><span class="admin-value" id="adminCgpa"></span></div>
+                        <div class="admin-item full"><span class="admin-label">Prev. School:</span><span class="admin-value" id="adminSchool"></span></div>
+                        <div class="admin-item full"><span class="admin-label">Temp Address:</span><span class="admin-value" id="adminTemp"></span></div>
+                        <div class="admin-item full"><span class="admin-label">Perm Address:</span><span class="admin-value" id="adminPerm"></span></div>
+                    </div>
+
+                    <div class="admin-footer">
+                        <div class="signature-box">
+                            <span class="signature-line">Authorized Signature</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cut-line">
+                    <span>✂ CUT ALONG THIS LINE FOR ADMIT CARD</span>
+                </div>
+
+                <!-- FORMAL ADMIT CARD (Bottom Part of Document) -->
+                <div class="admit-card">
+                    <div class="card-border">
+                        <div class="watermark"></div>
+                        <header class="card-header">
+                            <img src="/logo.jpg" alt="Oxford School Logo" class="school-logo">
+                            <div class="school-info">
+                                <h1>OXFORD SECONDARY SCHOOL</h1>
+                                <p class="tagline">Education for Excellence</p>
+                                <p class="address">Butwal-08 Sukkhanagar Rupandehi | Ph: 071-531363</p>
+                                <p class="email">oxfordsecondaryschool@gmail.com</p>
+                            </div>
+                        </header>
+
+                        <h2 class="card-title">ENTRANCE ADMIT CARD</h2>
+
+                        <div class="card-body">
+                            <div class="info-row">
+                                <span class="info-label">Student Name:</span>
+                                <span class="info-value" id="viewName"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Roll Number:</span>
+                                <span class="info-value" id="viewRoll"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Class Applied:</span>
+                                <span class="info-value" id="viewClass"></span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Father's Name:</span>
+                                <span class="info-value" id="viewFather"></span>
+                            </div>
+                        </div>
+
+                        <footer class="card-footer">
+                            <div class="signature-box">
+                                <span class="signature-line">Authorized Signature</span>
+                            </div>
+                        </footer>
+                    </div>
+                </div>
+
+                <div class="print-actions no-print">
+                    <div id="statusMessage" class="status-msg"></div>
+                    <button class="btn btn-print" onclick="window.print()">Print Full Document (A4)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Entry Form Section (Bottom) -->
+        <section class="form-section no-print" id="formSection">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Admission Data Entry</h2>
+                    <p>Enter details below to generate the full document.</p>
+                </div>
+
+                <form id="admissionForm">
+                    <div class="grid-layout">
+                        <div class="form-group">
+                            <label for="studentName">Student Full Name</label>
+                            <input type="text" id="studentName" name="studentName" required placeholder="Full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="className">Class</label>
+                            <select id="className" name="className" required>
+                                <option value="" disabled selected>Select Class</option>
+                                <option value="PNG">PNG</option>
+                                <option value="ONG">ONG</option>
+                                <option value="OJKG">OJKG</option>
+                                <option value="OSKG">OSKG</option>
+                                <option value="Grade 1">Grade 1</option>
+                                <option value="Grade 2">Grade 2</option>
+                                <option value="Grade 3">Grade 3</option>
+                                <option value="Grade 4">Grade 4</option>
+                                <option value="Grade 5">Grade 5</option>
+                                <option value="Grade 6">Grade 6</option>
+                                <option value="Grade 7">Grade 7</option>
+                                <option value="Grade 8">Grade 8</option>
+                                <option value="Grade 9">Grade 9</option>
+                                <option value="Grade 10">Grade 10</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fatherName">Father's Name</label>
+                            <input type="text" id="fatherName" name="fatherName" required placeholder="Full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="motherName">Mother's Name</label>
+                            <input type="text" id="motherName" name="motherName" required placeholder="Full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact">Contact Number</label>
+                            <input type="tel" id="contact" name="contact" required placeholder="+977-XXXXXXXXXX">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="cgpa">CGPA / Percentage</label>
+                            <input type="text" id="cgpa" name="cgpa" required placeholder="e.g. 3.8">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="prevSchool">Previous School Name</label>
+                            <input type="text" id="prevSchool" name="prevSchool" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="tempAddress">Temporary Address</label>
+                            <input type="text" id="tempAddress" name="tempAddress" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="permAddress">Permanent Address</label>
+                            <input type="text" id="permAddress" name="permAddress" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-submit" id="submitBtn">Generate Document</button>
+                    <div id="loading" style="display:none; text-align:center; margin-top:10px;">⏳ Please wait,
+                        generating PDF...</div>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const form = document.getElementById('admissionForm');
+        const previewSection = document.getElementById('previewSection');
+        const statusMessage = document.getElementById('statusMessage');
+        const submitBtn = document.getElementById('submitBtn');
+        const loading = document.getElementById('loading');
+
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+
+            submitBtn.disabled = true;
+            loading.style.display = 'block';
+
+            const formData = new FormData(form);
+            const data = Object.fromEntries(formData.entries());
+
+            try {
+                const response = await fetch('/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data),
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Populate Administration Summary
+                    document.getElementById('adminName').textContent = data.studentName;
+                    document.getElementById('adminClass').textContent = data.className;
+                    document.getElementById('adminFather').textContent = data.fatherName;
+                    document.getElementById('adminMother').textContent = data.motherName;
+                    document.getElementById('adminContact').textContent = data.contact;
+                    document.getElementById('adminCgpa').textContent = data.cgpa;
+                    document.getElementById('adminSchool').textContent = data.prevSchool;
+                    document.getElementById('adminTemp').textContent = data.tempAddress;
+                    document.getElementById('adminPerm').textContent = data.permAddress;
+
+                    // Populate Admit Card
+                    document.getElementById('viewName').textContent = data.studentName.toUpperCase();
+                    document.getElementById('viewClass').textContent = data.className;
+                    document.getElementById('viewFather').textContent = data.fatherName;
+                    document.getElementById('viewRoll').textContent = `OSS-${1000 + parseInt(result.fileName.split('_')[0])}`;
+
+                    // Show Sections
+                    previewSection.style.display = 'block';
+                    statusMessage.innerHTML = `✅ <strong>PDF Created!</strong> File: ${result.fileName} in ${result.path}`;
+                    statusMessage.className = 'status-msg success';
+
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    alert('Error generating PDF');
+                }
+            } catch (error) {
+                alert('Connection error');
+            } finally {
+                submitBtn.disabled = false;
+                loading.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+
+</html>
